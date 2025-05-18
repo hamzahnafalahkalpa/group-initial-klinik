@@ -37,36 +37,33 @@ class GroupInitialKlinikServiceProvider extends GroupInitialKlinikEnvironment
     public function boot(Kernel $kernel){
         $kernel->pushMiddleware(PayloadMonitoring::class);
         // codes that will be run after the package booted
-        $this->app->booted(function(){
-            $model   = Facades\GroupInitialKlinik::myModel($this->TenantModel()->find(GroupInitialKlinik::ID));
-            $this->deferredProviders($model);
+        $model   = Facades\GroupInitialKlinik::myModel($this->TenantModel()->find(GroupInitialKlinik::ID));
+        $this->deferredProviders($model);
 
-            tenancy()->initialize(GroupInitialKlinik::ID);
-            $tenant = tenancy()->tenant;
-            $tenant->save();
+        // tenancy()->initialize(GroupInitialKlinik::ID);
+        // $tenant = tenancy()->tenant;
+        // $tenant->save();
 
-            $config_name = Str::kebab($model->name); 
+        $config_name = Str::kebab($model->name); 
 
-            $this->registers([
-                '*',
-                'Config' => function() {
-                    $this->__config_group_initial_klinik = config('group-initial-klinik');
-                },
-                'Provider' => function() use ($model,$config_name){
-                    $this->bootedRegisters($model->packages, $config_name, __DIR__.'/../'.$this->__config_group_initial_klinik['libs']['migration'] ?? 'Migrations');
-                    $this->registerOverideConfig($config_name,__DIR__.'/../'.$this->__config_group_initial_klinik['libs']['config']);
-                },
-                'Model', 'Database'
-            ]);
-            $this->registerRouteService(RouteServiceProvider::class);
+        $this->registers([
+            '*',
+            'Config' => function() {
+                $this->__config_group_initial_klinik = config('group-initial-klinik');
+            },
+            'Provider' => function() use ($model,$config_name){
+                $this->bootedRegisters($model->packages, $config_name, __DIR__.'/../'.$this->__config_group_initial_klinik['libs']['migration'] ?? 'Migrations');
+                $this->registerOverideConfig($config_name,__DIR__.'/../'.$this->__config_group_initial_klinik['libs']['config']);
+            },
+            'Model', 'Database'
+        ]);
+        $this->registerRouteService(RouteServiceProvider::class);
+        $this->app->singleton(PathRegistry::class, function () {
+            $registry = new PathRegistry();
 
-            $this->app->singleton(PathRegistry::class, function () {
-                $registry = new PathRegistry();
-
-                $config = config("group-initial-klinik");
-                foreach ($config['libs'] as $key => $lib) $registry->set($key, 'app/Groups'.$lib);
-                return $registry;
-            });
+            $config = config("group-initial-klinik");
+            foreach ($config['libs'] as $key => $lib) $registry->set($key, 'app/Groups'.$lib);
+            return $registry;
         });
     }
 }
