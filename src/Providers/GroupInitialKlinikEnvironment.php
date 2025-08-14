@@ -9,7 +9,7 @@ abstract class GroupInitialKlinikEnvironment extends BaseServiceProvider{
     protected $__config_group_initial_klinik = [];
     protected string $__lower_package_name;
     protected string $__config_base_path      = '/../Config';
-    protected string $__migration_base_path   = '/../assets/database/migrations';
+    protected string $__migration_base_path   = '/../{{database_namespace}}';
     protected string $__migration_target_path = '';
 
     public function __construct(Container $app) {

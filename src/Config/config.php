@@ -8,12 +8,13 @@ return [
     "namespace"     => "Klinik\GroupInitialKlinik",
     "service_name"  => "GroupInitialKlinik",
     "paths"         => [
-        "local_path"   => 'app/Groups',
+        "local_path"   => 'groups',
         "base_path"    => __DIR__.'\\..\\'
     ],
     "libs"           => [
         'migration' => 'Database/Migrations',
         'model' => 'Models',
+        'controller' => 'Controllers',
         'provider' => 'Providers',
         'contract' => 'Contracts',
         'concern' => 'Concerns',
@@ -21,6 +22,7 @@ return [
         'route' => 'Routes',
         'observer' => 'Observers',
         'policy' => 'Policies',
+        'transformer' => 'Transformers',
         'seeder' => 'Database/Seeders',
         'middleware' => 'Middleware',
         'request' => 'Requests',
